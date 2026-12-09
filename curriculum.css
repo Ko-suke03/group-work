@@ -1,0 +1,655 @@
+/* ==========================================================================
+   年間カリキュラム表（curriculum.css）
+- 全セレクタを .cur-section 配下に隔離（既存サイトへの影響ゼロ）
+- html { font-size: 62.5% } の環境でも縮まないよう基準サイズを保護
+   ========================================================================== */
+
+.cur-section {
+  --cur-base: max(16px, 1rem); /* 62.5%環境での縮小を防止しつつ、ブラウザ拡大には追従 */
+  --cur-ink: #222222;
+  --cur-muted: #595959;
+  --cur-rule: #e4e4e4;
+  --cur-line: #cccccc;
+  --cur-head-bg: #363b42;
+  --cur-row-h: calc(var(--cur-base) * 3.8);
+  --cur-col-head: 185px;
+
+  isolation: isolate;
+  color: var(--cur-ink);
+  font-size: var(--cur-base);
+  font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "BIZ UDPGothic", Meiryo, sans-serif;
+  line-height: 1.5;
+}
+
+.cur-section *,
+.cur-section *::before,
+.cur-section *::after {
+  box-sizing: border-box;
+}
+
+/* CUD配慮の5色：色相＋明度＋文字色の3軸で分離 */
+.cur-section [data-g="exam"]   { --c: #1a5ca3; --hv: #134882; --tx: #ffffff; }
+.cur-section [data-g="web"]    { --c: #007a6c; --hv: #006156; --tx: #ffffff; }
+.cur-section [data-g="data"]   { --c: #f0ab2e; --hv: #de9718; --tx: #291b03; }
+.cur-section [data-g="infra"]  { --c: #d183ae; --hv: #be6c9a; --tx: #2b1020; }
+.cur-section [data-g="career"] { --c: #c23e27; --hv: #a1301c; --tx: #ffffff; }
+
+/* --- ヘッダー・凡例（絞り込みボタン） --- */
+.cur-section .cur-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px 24px;
+  margin-bottom: 14px;
+}
+
+.cur-section .cur-title h2 {
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  font-size: calc(var(--cur-base) * 1.35);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--cur-ink);
+}
+
+.cur-section .cur-title p {
+  margin: 3px 0 0;
+  font-size: calc(var(--cur-base) * 0.8);
+  color: var(--cur-muted);
+}
+
+.cur-section .cur-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: calc(var(--cur-base) * 0.78);
+}
+
+.cur-section .cur-legend li {
+  margin: 0;
+  padding: 0;
+}
+
+.cur-section .cur-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 4px 9px;
+  font: inherit;
+  color: var(--cur-ink);
+  background: #ffffff;
+  border: 1px solid #d8d8d8;
+  border-radius: 4px;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.cur-section .cur-filter::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--c);
+  border: 1px solid transparent;
+  flex-shrink: 0;
+}
+
+.cur-section .cur-filter:hover {
+  background: #f4f4f4;
+  border-color: #999999;
+}
+
+/* 絞り込み選択中の状態 */
+.cur-section .cur-filter[aria-pressed="true"] {
+  background: var(--cur-ink);
+  border-color: var(--cur-ink);
+  color: #ffffff;
+}
+
+.cur-section .cur-filter[aria-pressed="true"]::before {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.75);
+}
+
+.cur-section .cur-legend-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 6px;
+  color: var(--cur-muted);
+}
+
+.cur-section .cur-legend-dot::before {
+  content: "";
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2.5px solid #c23e27;
+}
+
+/* --- コンテナクエリ（親カラム幅に応じた最適化） --- */
+.cur-section .cur-body {
+  container-type: inline-size;
+}
+
+.cur-section .cur-scroll-hint {
+  margin: 0 0 6px;
+  text-align: right;
+  font-size: calc(var(--cur-base) * 0.74);
+  color: var(--cur-muted);
+}
+
+@container (min-width: 1122px) {
+  .cur-section .cur-scroll-hint {
+    display: none;
+  }
+}
+
+/* 狭幅時は左固定列を詰めてスケジュール閲覧領域を確保（コンテナ内要素へ適用） */
+@container (max-width: 640px) {
+  .cur-section .cur-grid {
+    --cur-col-head: 132px;
+  }
+
+  .cur-section .cur-subjects li {
+    padding: 4px 8px;
+    font-size: calc(var(--cur-base) * 0.72);
+  }
+}
+
+/* --- スクロール枠と単一CSS Grid --- */
+.cur-section .cur-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--cur-line);
+  background: #ffffff;
+  -webkit-overflow-scrolling: touch;
+}
+
+.cur-section .cur-scroll:focus-visible {
+  outline: 2px solid var(--cur-ink);
+  outline-offset: 2px;
+}
+
+.cur-section .cur-grid {
+  display: grid;
+  grid-template-columns: var(--cur-col-head) repeat(36, minmax(26px, 1fr));
+  grid-template-rows: calc(var(--cur-base) * 2.5) repeat(11, var(--cur-row-h));
+  min-width: 1120px;
+}
+
+/* 背景罫線：行の実線(::before)と月境界の破線(::after) */
+.cur-section .cur-grid::before,
+.cur-section .cur-grid::after {
+  content: "";
+  grid-column: 2 / -1;
+  grid-row: 2 / -1;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.cur-section .cur-grid::before {
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0 calc(var(--cur-row-h) - 1px),
+    var(--cur-rule) 0 var(--cur-row-h)
+  );
+}
+
+.cur-section .cur-grid::after {
+  background: linear-gradient(to right, transparent calc(100% - 1px), #cfcfcf 0) 0 0 / calc(100% / 12) 100%;
+  -webkit-mask: repeating-linear-gradient(to bottom, #000 0 4px, transparent 4px 8px);
+  mask: repeating-linear-gradient(to bottom, #000 0 4px, transparent 4px 8px);
+}
+
+.cur-section .cur-months,
+.cur-section .cur-subjects,
+.cur-section .cur-items {
+  display: contents;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* --- 見出しセル --- */
+.cur-section .cur-corner {
+  grid-column: 1;
+  grid-row: 1;
+  position: sticky;
+  left: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  font-size: calc(var(--cur-base) * 0.76);
+  font-weight: 700;
+  color: #e6e6e6;
+  background: var(--cur-head-bg);
+  border-right: 1px solid #525861;
+}
+
+.cur-section .cur-months li {
+  grid-row: 1;
+  grid-column: span 3;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 0;
+  font-size: calc(var(--cur-base) * 0.82);
+  font-weight: 700;
+  color: #ffffff;
+  background: var(--cur-head-bg);
+  border-right: 1px solid #525861;
+}
+
+.cur-section .cur-months li:last-child {
+  border-right: none;
+}
+
+.cur-section .cur-subjects li {
+  grid-column: 1;
+  position: sticky;
+  left: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 4px 12px;
+  font-size: calc(var(--cur-base) * 0.78);
+  font-weight: 700;
+  line-height: 1.35;
+  background: #fafafa;
+  border-right: 1px solid var(--cur-line);
+  border-bottom: 1px solid var(--cur-rule);
+  box-shadow: 2px 0 6px -4px rgba(0, 0, 0, 0.14);
+}
+
+.cur-section .cur-subjects li:last-child {
+  border-bottom: none;
+}
+
+/* --- 科目ブロック・キャリア面談「○」 --- */
+.cur-section .cur-item {
+  position: relative;
+  grid-column: calc(var(--s) + 1) / calc(var(--e) + 1);
+  grid-row: var(--r);
+  z-index: 3;
+  margin: 5px 3px;
+  padding: 5px 20px 5px 10px;
+  display: flex;
+  align-items: center;
+  text-align: left;
+  font: inherit;
+  font-size: calc(var(--cur-base) * 0.76);
+  font-weight: 700;
+  line-height: 1.32;
+  color: var(--tx);
+  background: var(--c);
+  border: 1px solid transparent;
+  border-radius: 5px;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.14);
+  transition: background-color 0.12s ease, transform 0.08s ease, box-shadow 0.08s ease, opacity 0.16s ease, filter 0.16s ease;
+}
+
+.cur-section .cur-item.is-center {
+  justify-content: center;
+  text-align: center;
+  padding-inline: 14px;
+}
+
+/* 横スクロール時、長期バーの左寄せテキストを左固定列の横で追従させる */
+.cur-section .cur-item:not(.is-center) .cur-label {
+  position: sticky;
+  left: calc(var(--cur-col-head) + 10px);
+}
+
+.cur-section .cur-item::after {
+  content: "+";
+  position: absolute;
+  top: 3px;
+  right: 6px;
+  font-size: calc(var(--cur-base) * 0.85);
+  font-weight: 700;
+  line-height: 1;
+  opacity: 0.55;
+  transition: opacity 0.12s ease, transform 0.12s ease;
+}
+
+.cur-section .cur-item:hover {
+  background: var(--hv);
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.14), inset 0 1px 3px rgba(0, 0, 0, 0.18);
+}
+
+.cur-section .cur-item:hover::after {
+  opacity: 1;
+  transform: scale(1.15);
+}
+
+.cur-section .cur-item:active {
+  transform: translateY(2px);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.24);
+}
+
+/* キャリア面談「○」（見た目24pxのまま、当たり判定を40pxに拡大） */
+.cur-section .cur-dot {
+  position: relative;
+  grid-column: calc(var(--s) + 1) / span 1;
+  grid-row: 12;
+  z-index: 3;
+  place-self: center;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  padding: 0;
+  border-radius: 50%;
+  border: 3px solid var(--c);
+  background: #ffffff;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.12);
+  transition: background-color 0.12s ease, transform 0.08s ease, opacity 0.16s ease, filter 0.16s ease;
+}
+
+.cur-section .cur-dot::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+}
+
+.cur-section .cur-dot:hover {
+  background: var(--c);
+  transform: translateY(1px) scale(0.94);
+}
+
+/* --- オーバーレイ要素（休校帯・実習破線枠） --- */
+.cur-section .cur-break {
+  grid-column: calc(var(--s) + 1) / calc(var(--e) + 1);
+  grid-row: 2 / -1;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  writing-mode: vertical-rl;
+  letter-spacing: 0.45em;
+  font-size: calc(var(--cur-base) * 0.76);
+  font-weight: 700;
+  color: #4a453c;
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.92) 0 5px,
+    rgba(235, 229, 217, 0.92) 5px 10px
+  );
+  border-left: 1px solid #b8b0a2;
+  border-right: 1px solid #b8b0a2;
+  pointer-events: none;
+}
+
+.cur-section .cur-break.is-narrow {
+  margin: 0 15px;
+  letter-spacing: 0.35em;
+  font-size: calc(var(--cur-base) * 0.72);
+}
+
+.cur-section .cur-practice {
+  grid-column: 33 / 38;
+  grid-row: 2 / 12;
+  z-index: 5;
+  margin: 4px;
+  border: 2px dashed #c23e27;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.22);
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+  padding: 66px 6px 8px;
+  pointer-events: none;
+  transition: opacity 0.16s ease, filter 0.16s ease;
+}
+
+.cur-section .cur-practice button {
+  pointer-events: auto;
+  writing-mode: vertical-rl;
+  margin: 0;
+  padding: 12px 7px;
+  font: inherit;
+  font-size: calc(var(--cur-base) * 0.76);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--c);
+  background: #ffffff;
+  border: 1.5px solid var(--c);
+  border-radius: 5px;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.14);
+  transition: background-color 0.12s ease, color 0.12s ease, transform 0.08s ease;
+}
+
+.cur-section .cur-practice button::after {
+  content: " ＋";
+  opacity: 0.7;
+}
+
+.cur-section .cur-practice button:hover {
+  background: var(--c);
+  color: var(--tx);
+  transform: translateY(1px);
+}
+
+/* --- 凡例クリック時の区分絞り込みハイライト --- */
+.cur-section[data-filter] .cur-grid .cur-item,
+.cur-section[data-filter] .cur-grid .cur-dot,
+.cur-section[data-filter] .cur-grid .cur-practice {
+  opacity: 0.18;
+  filter: grayscale(0.45);
+}
+
+.cur-section[data-filter="exam"]   .cur-grid [data-g="exam"],
+.cur-section[data-filter="web"]    .cur-grid [data-g="web"],
+.cur-section[data-filter="data"]   .cur-grid [data-g="data"],
+.cur-section[data-filter="infra"]  .cur-grid [data-g="infra"],
+.cur-section[data-filter="career"] .cur-grid [data-g="career"],
+.cur-section[data-filter="career"] .cur-grid .cur-practice {
+  opacity: 1;
+  filter: none;
+}
+
+/* キーボードフォーカス枠 */
+.cur-section .cur-filter:focus-visible,
+.cur-section .cur-item:focus-visible,
+.cur-section .cur-dot:focus-visible,
+.cur-section .cur-practice button:focus-visible,
+.cur-section .cur-close:focus-visible {
+  outline: 2px solid var(--cur-ink);
+  outline-offset: 2px;
+}
+
+/* --- 注釈 --- */
+.cur-section .cur-foot {
+  margin-top: 10px;
+}
+
+.cur-section .cur-note {
+  margin: 4px 2px 0;
+  font-size: calc(var(--cur-base) * 0.76);
+  color: var(--cur-muted);
+}
+
+.cur-section .cur-note small {
+  font-size: inherit;
+}
+
+/* --- 詳細モーダル --- */
+body:has(.cur-modal[open]) {
+  overflow: hidden;
+}
+
+.cur-section .cur-modal {
+  padding: 0;
+  width: min(480px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  border: none;
+  border-top: 5px solid var(--c);
+  border-radius: 6px;
+  background: #ffffff;
+  color: var(--cur-ink);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.22);
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.14s ease, transform 0.14s ease;
+}
+
+@starting-style {
+  .cur-section .cur-modal[open] {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.cur-section .cur-modal::backdrop {
+  background: rgba(0, 0, 0, 0.42);
+}
+
+.cur-section .cur-modal-inner {
+  padding: 20px 22px 22px;
+}
+
+.cur-section .cur-modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.cur-section .cur-badge {
+  display: inline-block;
+  padding: 2px 9px;
+  margin-bottom: 6px;
+  font-size: calc(var(--cur-base) * 0.72);
+  font-weight: 700;
+  border-radius: 3px;
+  color: var(--tx);
+  background: var(--c);
+}
+
+.cur-section .cur-modal-title {
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  font-size: calc(var(--cur-base) * 1.05);
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--cur-ink);
+}
+
+.cur-section .cur-close {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  background: #efefef;
+  color: var(--cur-muted);
+  font-size: calc(var(--cur-base) * 1.15);
+  line-height: 1;
+  cursor: pointer;
+}
+
+.cur-section .cur-close:hover {
+  background: #dfdfdf;
+  color: var(--cur-ink);
+}
+
+.cur-section .cur-desc {
+  margin: 0 0 16px;
+  font-size: calc(var(--cur-base) * 0.88);
+}
+
+.cur-section .cur-specs {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--cur-rule);
+  font-size: calc(var(--cur-base) * 0.82);
+}
+
+.cur-section .cur-specs div[hidden] {
+  display: none;
+}
+
+.cur-section .cur-specs div {
+  display: grid;
+  grid-template-columns: 125px 1fr;
+  gap: 8px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--cur-rule);
+}
+
+.cur-section .cur-specs dt {
+  margin: 0;
+  color: var(--cur-muted);
+  font-weight: 700;
+}
+
+.cur-section .cur-specs dd {
+  margin: 0;
+}
+
+/* 使用教材リスト */
+.cur-section .cur-books {
+  margin: 0;
+  padding-left: 1.1em;
+  list-style: disc;
+}
+
+.cur-section .cur-books li {
+  margin: 0;
+  padding: 0;
+}
+
+.cur-section .cur-books li + li {
+  margin-top: 4px;
+}
+
+/* --- モーション軽減・印刷時の保険 --- */
+@media (prefers-reduced-motion: reduce) {
+  .cur-section .cur-filter,
+  .cur-section .cur-item,
+  .cur-section .cur-item::after,
+  .cur-section .cur-dot,
+  .cur-section .cur-practice,
+  .cur-section .cur-practice button,
+  .cur-section .cur-modal {
+    transition: none;
+    transform: none;
+  }
+}
+
+@media print {
+  .cur-section {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .cur-section .cur-scroll-hint {
+    display: none;
+  }
+
+  .cur-section .cur-scroll {
+    overflow: visible;
+  }
+}

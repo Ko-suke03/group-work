@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>年間カリキュラム表</title>
+  <link rel="stylesheet" href="curriculum.css">
+  <script src="curriculum.js" defer></script>
+  <style>
+    /* 単体プレビュー用の外枠（本番サイトに組み込むときは不要） */
+    body { margin: 0; padding: 28px 18px 48px; background: #ffffff; }
+    .preview-wrap { max-width: 1240px; margin: 0 auto; }
+  </style>
+</head>
+<body>
+  <main class="preview-wrap">
+    <!-- ▼ 本番の静的サイトへ組み込むときは、この <section> 〜 </section> を配置 ▼ -->
+    <section class="cur-section" aria-labelledby="cur-heading">
+      <header class="cur-head">
+        <div class="cur-title">
+          <h2 id="cur-heading">年間カリキュラム</h2>
+          <p>各科目（＋）で詳細表示 ／ 凡例クリックで区分ごとに絞り込みできます</p>
+        </div>
+
+        <!-- 凡例兼グループ絞り込みコントロール -->
+        <ul class="cur-legend" aria-label="科目区分の凡例と絞り込み">
+          <li><button type="button" class="cur-filter" data-g="exam" aria-pressed="false">試験対策・IT基礎</button></li>
+          <li><button type="button" class="cur-filter" data-g="web" aria-pressed="false">Web制作・開発</button></li>
+          <li><button type="button" class="cur-filter" data-g="data" aria-pressed="false">データ・事務実務</button></li>
+          <li><button type="button" class="cur-filter" data-g="infra" aria-pressed="false">インフラ・サーバ</button></li>
+          <li><button type="button" class="cur-filter" data-g="career" aria-pressed="false">キャリア・実践</button></li>
+          <li class="cur-legend-dot">実施月（押して詳細）</li>
+        </ul>
+      </header>
+
+      <div class="cur-body">
+        <p class="cur-scroll-hint" aria-hidden="true">横にスクロールできます →</p>
+
+        <div class="cur-scroll" role="region" aria-labelledby="cur-heading" tabindex="0">
+          <div class="cur-grid">
+            <div class="cur-corner" aria-hidden="true">科目 / 月</div>
+
+            <!-- 月見出し（1行目・1ヶ月＝3スロット） -->
+            <ol class="cur-months" role="list" aria-label="対象月（4月から3月）">
+              <li>4月</li><li>5月</li><li>6月</li><li>7月</li>
+              <li>8月</li><li>9月</li><li>10月</li><li>11月</li>
+              <li>12月</li><li>1月</li><li>2月</li><li>3月</li>
+            </ol>
+
+            <!-- 科目見出し（左列固定・2〜12行目） -->
+            <ol class="cur-subjects" role="list" aria-label="カリキュラム科目一覧">
+              <li>プログラミング</li>
+              <li>ITパスポート試験<br>基本情報技術者試験</li>
+              <li>情報セキュリティ</li>
+              <li>ネットワーク</li>
+              <li>Webコーディング</li>
+              <li>Webプログラミング<br>（バックエンド）</li>
+              <li>Webプログラミング<br>（フロントエンド）</li>
+              <li>データベース</li>
+              <li>表計算</li>
+              <li>Linuxサーバ管理</li>
+              <li>キャリアコンサルティング</li>
+            </ol>
+
+            <!--
+              科目ブロック群
+              座標仕様（1ヶ月＝3スロット：上旬・中旬・下旬）
+                4月:1-4 / 5月:4-7 / 6月:7-10 / 7月:10-13 / 8月:13-16 / 9月:16-19
+                10月:19-22 / 11月:22-25 / 12月:25-28 / 1月:28-31 / 2月:31-34 / 3月:34-37
+            -->
+            <div class="cur-items" role="group" aria-label="科目スケジュール（クリックで詳細表示）">
+              <!-- プログラミング -->
+              <button type="button" class="cur-item" data-g="exam" data-id="java-b"
+                style="--s:1;--e:13;--r:2" aria-haspopup="dialog"
+                aria-label="プログラミング：Java Bronze 試験対策（4月上旬から7月下旬）の詳細を開く">
+                <span class="cur-label">Java Bronze 試験対策</span>
+              </button>
+              <button type="button" class="cur-item" data-g="exam" data-id="java-s"
+                style="--s:15;--e:37;--r:2" aria-haspopup="dialog"
+                aria-label="プログラミング：Java Bronze, Silver 試験対策（8月下旬から3月下旬）の詳細を開く">
+                <span class="cur-label">Java Bronze, Silver 試験対策</span>
+              </button>
+
+              <!-- ITパスポート・基本情報・セキュリティ・ネットワーク -->
+              <button type="button" class="cur-item is-center" data-g="exam" data-id="itpass"
+                style="--s:1;--e:13;--r:3/6" aria-haspopup="dialog"
+                aria-label="IT基礎・セキュリティ・ネットワーク：ITパスポート兼基本情報技術者試験対策（4月上旬から7月下旬）の詳細を開く">
+                <span class="cur-label">ITパスポート試験対策 兼<br>基本情報技術者試験対策<br>（科目AB）</span>
+              </button>
+              <button type="button" class="cur-item is-center" data-g="exam" data-id="fe"
+                style="--s:15;--e:27;--r:3/6" aria-haspopup="dialog"
+                aria-label="基本情報・セキュリティ・ネットワーク：基本情報技術者試験対策 科目AB（8月下旬から12月中旬）の詳細を開く">
+                <span class="cur-label">基本情報技術者試験対策<br>（科目AB）</span>
+              </button>
+              <button type="button" class="cur-item" data-g="exam" data-id="aws"
+                style="--s:29;--e:34;--r:3/6" aria-haspopup="dialog"
+                aria-label="基本情報・インフラ基礎：基本情報試験対策 AWS（1月中旬から2月下旬）の詳細を開く">
+                <span class="cur-label">基本情報試験対策<br>AWS</span>
+              </button>
+
+              <!-- Webコーディング -->
+              <button type="button" class="cur-item" data-g="web" data-id="html"
+                style="--s:1;--e:10;--r:6" aria-haspopup="dialog"
+                aria-label="Webコーディング：HTML, CSS基礎 Webクリエイター能力認定試験対策（4月上旬から6月下旬）の詳細を開く">
+                <span class="cur-label">HTML, CSS基礎<br>Webクリエイター能力認定試験対策</span>
+              </button>
+              <button type="button" class="cur-item is-center" data-g="web" data-id="wp"
+                style="--s:15;--e:27;--r:6" aria-haspopup="dialog"
+                aria-label="Webコーディング：WordPress テーマ制作（8月下旬から12月中旬）の詳細を開く">
+                <span class="cur-label">WordPress テーマ制作</span>
+              </button>
+
+              <!-- Webプログラミング（バックエンド） -->
+              <button type="button" class="cur-item" data-g="web" data-id="php"
+                style="--s:10;--e:16;--r:7" aria-haspopup="dialog"
+                aria-label="Webバックエンド：PHP（7月上旬から8月下旬）の詳細を開く">
+                <span class="cur-label">PHP</span>
+              </button>
+              <button type="button" class="cur-item" data-g="web" data-id="laravel"
+                style="--s:16;--e:27;--r:7" aria-haspopup="dialog"
+                aria-label="Webバックエンド：Laravel（9月上旬から12月中旬）の詳細を開く">
+                <span class="cur-label">Laravel</span>
+              </button>
+
+              <!-- Webプログラミング（フロントエンド） -->
+              <button type="button" class="cur-item" data-g="web" data-id="js"
+                style="--s:10;--e:16;--r:8" aria-haspopup="dialog"
+                aria-label="Webフロントエンド：JavaScript（7月上旬から8月下旬）の詳細を開く">
+                <span class="cur-label">Java<br>Script</span>
+              </button>
+              <button type="button" class="cur-item" data-g="web" data-id="react"
+                style="--s:24;--e:37;--r:8" aria-haspopup="dialog"
+                aria-label="Webフロントエンド：React（11月下旬から3月下旬）の詳細を開く">
+                <span class="cur-label">React</span>
+              </button>
+
+              <!-- データベース・表計算 -->
+              <button type="button" class="cur-item" data-g="data" data-id="sql"
+                style="--s:15;--e:25;--r:9" aria-haspopup="dialog"
+                aria-label="データベース：SQL言語・データベース設計（8月下旬から11月下旬）の詳細を開く">
+                <span class="cur-label">SQL言語・データベース設計</span>
+              </button>
+              <button type="button" class="cur-item is-center" data-g="data" data-id="vba"
+                style="--s:22;--e:25;--r:10" aria-haspopup="dialog"
+                aria-label="表計算：ExcelVBA（11月上旬から11月下旬）の詳細を開く">
+                <span class="cur-label">ExcelVBA</span>
+              </button>
+              <button type="button" class="cur-item" data-g="data" data-id="access"
+                style="--s:25;--e:34;--r:9/11" aria-haspopup="dialog"
+                aria-label="データベース・表計算：AccessおよびExcelVBA（12月上旬から2月下旬）の詳細を開く">
+                <span class="cur-label">Access<br>ExcelVBA</span>
+              </button>
+
+              <!-- Linuxサーバ管理 -->
+              <button type="button" class="cur-item" data-g="infra" data-id="linux"
+                style="--s:15;--e:37;--r:11" aria-haspopup="dialog"
+                aria-label="Linuxサーバ管理：Linuxコマンド・設定・仮想環境サーバ構築（8月下旬から3月下旬）の詳細を開く">
+                <span class="cur-label">Linuxコマンド・設定・仮想環境サーバ構築</span>
+              </button>
+
+              <!-- キャリアコンサルティング -->
+              <button type="button" class="cur-dot" data-g="career" data-id="career"
+                style="--s:3" aria-haspopup="dialog"
+                aria-label="キャリアコンサルティング（4月下旬実施）の詳細を開く"></button>
+              <button type="button" class="cur-dot" data-g="career" data-id="career"
+                style="--s:12" aria-haspopup="dialog"
+                aria-label="キャリアコンサルティング（7月下旬実施）の詳細を開く"></button>
+              <button type="button" class="cur-dot" data-g="career" data-id="career"
+                style="--s:23" aria-haspopup="dialog"
+                aria-label="キャリアコンサルティング（11月中旬実施）の詳細を開く"></button>
+              <button type="button" class="cur-dot" data-g="career" data-id="career"
+                style="--s:31" aria-haspopup="dialog"
+                aria-label="キャリアコンサルティング（2月上旬実施）の詳細を開く"></button>
+            </div>
+
+            <!-- 休校帯 -->
+            <div class="cur-break" style="--s:13;--e:15" role="note" aria-label="夏季休校（8月中旬から下旬）">夏季休校</div>
+            <div class="cur-break is-narrow" style="--s:27;--e:29" role="note" aria-label="冬季休校（12月下旬から1月上旬）">冬季休校</div>
+
+            <!-- 実習・作品制作の破線枠 -->
+            <div class="cur-practice">
+              <button type="button" data-g="career" data-id="practice" aria-haspopup="dialog"
+                aria-label="就職希望先に合わせた実習・作品制作（2月中旬から3月下旬）の詳細を開く">
+                就職希望先に合わせた実習・作品制作
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="cur-foot">
+        <p class="cur-note"><small>※ カリキュラムの実施時期・並行科目の学習配分・使用教材は、進捗や年度改訂に応じて一部変更となる場合があります。</small></p>
+        <noscript>
+          <p class="cur-note"><small>※ 各科目の詳細ポップアップ表示および区分絞り込みには JavaScript を有効にしてください。</small></p>
+        </noscript>
+      </footer>
+
+      <!-- 詳細モーダル -->
+      <dialog class="cur-modal" aria-labelledby="cur-modal-title" aria-describedby="cur-modal-desc">
+        <div class="cur-modal-inner">
+          <header class="cur-modal-head">
+            <div>
+              <span class="cur-badge"></span>
+              <h3 id="cur-modal-title" class="cur-modal-title"></h3>
+            </div>
+            <button type="button" class="cur-close" aria-label="詳細を閉じる">×</button>
+          </header>
+          <p id="cur-modal-desc" class="cur-desc"></p>
+          <dl class="cur-specs">
+            <div><dt>実施時期</dt><dd class="js-period"></dd></div>
+            <div><dt>到達目標</dt><dd class="js-goal"></dd></div>
+            <div><dt>関連資格・制作物</dt><dd class="js-output"></dd></div>
+            <div class="js-books-row">
+              <dt>使用教材・参考書</dt>
+              <dd><ul class="cur-books js-books"></ul></dd>
+            </div>
+          </dl>
+        </div>
+      </dialog>
+    </section>
+    <!-- ▲ ここまでコピー ▲ -->
+  </main>
+</body>
+</html>

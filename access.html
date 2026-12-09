@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学校へのアクセス | 奈良県立高等技術専門校 ITシステム科</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- ローディング画面（index.htmlと同じ演出） -->
+    <div id="downloadLoader" class="download-loader">
+        <div class="dl-simple-box">
+            <div class="dl-top-row">
+                <span class="dl-status-text" id="dlTitle">ファイルをダウンロード中...</span>
+                <span class="dl-percent-text" id="dlPercent">0%</span>
+            </div>
+            <div class="dl-line-track">
+                <div class="dl-line-fill" id="dlBarFill"></div>
+            </div>
+            <div class="dl-bottom-row">
+                <span class="dl-speed-text" id="dlSpeed">-- Mbps</span>
+                <span class="dl-remain-text" id="dlRemain">残り 64.5 MB</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 背景にゆっくり流れる流体煙 -->
+    <canvas id="bgSmokeCanvas"></canvas>
+
+    <!-- ヘッダー（index.htmlと統一） -->
+    <header>
+        <div class="logo"><a href="index.html">奈良県立高等技術専門校 ITシステム科</a></div>
+        <ul class="nav-links">
+            <li class="nav-item">受講を希望する方へ</li>
+            <li class="nav-item">在校生の皆様へ</li>
+            <li class="nav-item is-current">学校へのアクセス</li>
+            <li class="nav-item"><a href="schedule.html">年間スケジュール</a></li>
+        </ul>
+    </header>
+
+    <!-- アクセスページ メインコンテンツ -->
+    <main class="access-main">
+        <!-- 左カラム：タイトル・所在地・交通案内 -->
+        <div class="access-info-column">
+            <section class="access-hero">
+                <p class="access-en-sub">ACCESS / LOCATION</p>
+                <h1 class="hero-title">学校へのアクセス</h1>
+            </section>
+
+            <!-- 学校基本情報カード -->
+            <section class="access-card">
+                <h2>所在地・お問い合わせ</h2>
+                <dl class="access-dl">
+                    <div class="access-row">
+                        <dt>施設名</dt>
+                        <dd>奈良県立高等技術専門校</dd>
+                    </div>
+                    <div class="access-row">
+                        <dt>住所</dt>
+                        <dd>〒636-0212<br>奈良県磯城郡三宅町石見440</dd>
+                    </div>
+                    <div class="access-row">
+                        <dt>電話番号</dt>
+                        <dd>0745-44-0565（FAX：0745-44-1057）</dd>
+                    </div>
+                    <div class="access-row">
+                        <dt>窓口時間</dt>
+                        <dd>平日 8:30 ～ 17:15</dd>
+                    </div>
+                </dl>
+            </section>
+
+            <!-- 交通手段カード -->
+            <section class="access-card">
+                <h2>交通アクセス</h2>
+                <div class="route-list">
+                    <div class="route-item">
+                        <span class="route-badge">電車（最寄り）</span>
+                        <p class="route-title">近鉄橿原線「石見駅」より 徒歩約3分</p>
+                        <p class="route-desc">石見駅下車、西へ約200m進むと左手にあります。</p>
+                    </div>
+                    <div class="route-item">
+                        <span class="route-badge">電車</span>
+                        <p class="route-title">近鉄田原本線「黒田駅」より 徒歩約12分</p>
+                        <p class="route-desc">黒田駅下車、北東へ約1.0km。</p>
+                    </div>
+                    <div class="route-item">
+                        <span class="route-badge">お車</span>
+                        <p class="route-title">京奈和自動車道「三宅IC」周辺</p>
+                        <p class="route-desc">国道24号・京奈和自動車道からアクセス可能です。</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- 右カラム：Googleマップ埋め込み -->
+        <div class="access-map-column">
+            <div class="map-frame-card">
+                <div class="map-header">
+                    <span class="map-dot"></span>
+                    <span>MAP VIEW — 奈良県磯城郡三宅町石見440</span>
+                </div>
+            <div class="map-embed-wrap">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d489.2574467169414!2d135.78376457091693!3d34.572358590746255!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60013184c8eeac3d%3A0xa6c8f0cff7705c85!2z5aWI6Imv55yM56uL6auY562J5oqA6KGT5bCC6ZaA5qCh!5e1!3m2!1sja!2sjp!4v1796611513799!5m2!1sja!2sjp"
+                    allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="奈良県立高等技術専門校の地図">
+                </iframe>
+            </div>
+
+                <div class="map-footer">
+                    <a href="https://google.com" target="_blank" rel="noopener noreferrer" class="map-ext-btn">
+                        Googleマップで大きな地図を開く ↗
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- JavaScript（index.htmlと同じ背景流体煙 ＋ ローディング制御） -->
+    <script>
+        // 1. 背景の流体煙（WebGL）
+        (function () {
+            const canvas = document.getElementById('bgSmokeCanvas');
+            if (!canvas) return;
+            const gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: false });
+            if (!gl) return;
+
+            let width, height, simTime = Math.random() * 100;
+            let mouseX = -9999, mouseY = -9999;
+
+            const MAX_TRAIL = 22;
+            let trail = [];
+
+            function updatePointer(e) {
+                mouseX = e.clientX;
+                mouseY = window.innerHeight - e.clientY;
+            }
+            window.addEventListener('pointermove', updatePointer, { passive: true });
+            if ('onpointerrawupdate' in window) window.addEventListener('pointerrawupdate', updatePointer, { passive: true });
+            window.addEventListener('mouseout', (e) => { if (!e.relatedTarget) { mouseX = -9999; mouseY = -9999; } });
+
+            function resize() {
+                const dpr = 0.7;
+                width = canvas.width = window.innerWidth * dpr;
+                height = canvas.height = window.innerHeight * dpr;
+                gl.viewport(0, 0, width, height);
+            }
+            resize();
+            window.addEventListener('resize', resize);
+
+            const vsSource = `attribute vec2 a_position; void main() { gl_Position = vec4(a_position, 0.0, 1.0); }`;
+            const fsSource = `
+                precision mediump float;
+                uniform vec2 u_resolution;
+                uniform float u_time;
+                uniform vec3 u_trail[${MAX_TRAIL}];
+
+                float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123); }
+                float noise(vec2 p) {
+                    vec2 i = floor(p), f = fract(p), u = f * f * (3.0 - 2.0 * f);
+                    return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x), u.y);
+                }
+                float fbm(vec2 p) {
+                    float v = 0.0, a = 0.5;
+                    mat2 rot = mat2(cos(0.55), sin(0.55), -sin(0.55), cos(0.55));
+                    for (int i = 0; i < 5; i++) { v += a * noise(p); p = rot * p * 2.08 + vec2(13.7, 7.3); a *= 0.5; }
+                    return v;
+                }
+
+                void main() {
+                    vec2 uv = gl_FragCoord.xy / u_resolution.xy;
+                    float aspect = u_resolution.x / u_resolution.y;
+                    vec2 p = vec2(uv.x * aspect, uv.y);
+                    float t = u_time * 0.22;
+
+                    float totalDepth = 0.0;
+                    vec2 totalSlope = vec2(0.0);
+                    float bowlRadius = 0.17;
+
+                    for (int i = 0; i < ${MAX_TRAIL}; i++) {
+                        float strength = u_trail[i].z;
+                        if (strength > 0.001) {
+                            vec2 tp = vec2(u_trail[i].x * aspect, u_trail[i].y);
+                            vec2 diff = p - tp;
+                            float dist = length(diff);
+                            float currentRadius = bowlRadius * (1.0 + (1.0 - strength) * 0.35);
+
+                            if (dist < currentRadius) {
+                                float normDist = dist / currentRadius;
+                                float curve = pow(cos(normDist * 1.5707963), 1.5) * strength;
+                                totalDepth = max(totalDepth, curve);
+
+                                vec2 dir = normalize(diff + vec2(0.0001));
+                                float slope = sin(normDist * 3.1415926) * pow(strength, 1.2);
+                                totalSlope += dir * slope * 0.38;
+                            }
+                        }
+                    }
+
+                    vec2 distortedP = p + totalSlope * 0.20;
+                    vec2 flow = vec2(distortedP.x * 1.4 - uv.y * 0.45 - t * 0.18, distortedP.y * 1.9 - t);
+
+                    vec2 q = vec2(fbm(flow), fbm(flow + vec2(5.2, 1.3)));
+                    vec2 r = vec2(fbm(flow + 3.8 * q + vec2(1.7, 9.2) + 0.28 * t), fbm(flow + 3.8 * q + vec2(8.3, 2.8) - 0.18 * t));
+                    float smoke = fbm(flow + 4.0 * r);
+
+                    float depthShade = mix(1.0, 0.78, pow(clamp(totalDepth, 0.0, 1.0), 1.6));
+                    float density = smoke * depthShade * 1.95;
+                    density = smoothstep(0.22, 0.82, density);
+
+                    vec3 cyanGlow = vec3(0.45, 0.85, 1.0);
+                    vec3 brightWhite = vec3(1.0, 1.0, 1.0);
+                    vec3 color = mix(cyanGlow, brightWhite, clamp(density * 1.35, 0.0, 1.0));
+
+                    gl_FragColor = vec4(color, density * 0.88);
+                }
+            `;
+
+            const program = gl.createProgram();
+            [vsSource, fsSource].forEach((src, idx) => {
+                const sh = gl.createShader(idx === 0 ? gl.VERTEX_SHADER : gl.FRAGMENT_SHADER);
+                gl.shaderSource(sh, src);
+                gl.compileShader(sh);
+                gl.attachShader(program, sh);
+            });
+            gl.linkProgram(program);
+            gl.useProgram(program);
+
+            const buffer = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+                    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]), gl.STATIC_DRAW);
+                    const posLoc = gl.getAttribLocation(program, 'a_position');
+                    gl.enableVertexAttribArray(posLoc);
+                    gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+                    const resLoc = gl.getUniformLocation(program, 'u_resolution');
+                    const timeLoc = gl.getUniformLocation(program, 'u_time');
+                    const trailLoc = gl.getUniformLocation(program, 'u_trail');
+                    gl.enable(gl.BLEND);
+                    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+                    let lastTime = performance.now();
+                    const trailData = new Float32Array(MAX_TRAIL * 3);
+                    function animate(now) {
+                        if (!document.hidden) {
+                            const dt = Math.min((now - lastTime) / 1000, 0.1);
+                            simTime += dt;
+                            if (mouseX > -1000 && mouseY > -1000) {
+                                trail.unshift({
+                                    x: mouseX / window.innerWidth,
+                                    y: mouseY / window.innerHeight,
+                                    strength: 1.0
+                                });
+                                if (trail.length > MAX_TRAIL) trail.pop();
+                            }
+                            for (let i = trail.length - 1; i >= 0; i--) {
+                                trail[i].strength *= 0.915;
+                                if (trail[i].strength < 0.01) trail.splice(i, 1);
+                            }
+                            trailData.fill(0);
+                            for (let i = 0; i < trail.length; i++) {
+                                trailData[i * 3] = trail[i].x;
+                                trailData[i * 3 + 1] = trail[i].y;
+                                trailData[i * 3 + 2] = trail[i].strength;
+                            }
+                            gl.clearColor(0, 0, 0, 0);
+                            gl.clear(gl.COLOR_BUFFER_BIT);
+                            gl.uniform2f(resLoc, width, height);
+                            gl.uniform1f(timeLoc, simTime);
+                            gl.uniform3fv(trailLoc, trailData);
+                            gl.drawArrays(gl.TRIANGLES, 0, 6);
+                        }
+                        lastTime = now;
+                        requestAnimationFrame(animate);
+                    }
+                    requestAnimationFrame(animate);
+                })();
+                // 2. ダウンロード風ローディング制御
+                (function () {
+                    const loader = document.getElementById('downloadLoader');
+                    const barFill = document.getElementById('dlBarFill');
+                    const percentText = document.getElementById('dlPercent');
+                    const titleText = document.getElementById('dlTitle');
+                    const remainText = document.getElementById('dlRemain');
+                    const speedText = document.getElementById('dlSpeed');
+                    if (!loader || !barFill || !percentText) return;
+                    function getBaseSpeedMbps() {
+                                const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+                                if (conn && typeof conn.downlink === 'number' && conn.downlink > 0) {
+                                    return conn.downlink >= 10 ? 85.0 : conn.downlink * 8.0;
+                                }
+                                return 64.0;
+                            }
+                            let isRunning = false;
+                            function runDownload(label, totalMB, onComplete) {
+                                if (isRunning) return;
+                                isRunning = true;
+                                let progress = 0;
+                                const baseSpeed = getBaseSpeedMbps();
+                                loader.classList.remove('is-complete', 'is-done');
+                                barFill.style.width = '0%';
+                                percentText.textContent = '0%';
+                                if (titleText) titleText.textContent = label || 'ファイルをダウンロード中...';
+                               if (remainText) remainText.textContent = `残り ${totalMB.toFixed(1)} MB`;
+                                        if (speedText) speedText.textContent = `${baseSpeed.toFixed(1)} Mbps`;
+
+                                        function stepDownload() {
+                                            const isSlowing = (Math.random() < 0.22) || (progress >= 88 && progress <= 96);
+                                            let increment = 1;
+                                            let nextDelay = 25;
+                                            let currentSpeed = baseSpeed;
+
+                                            if (isSlowing) {
+                                                increment = Math.random() < 0.4 ? 0 : 1;
+                                                nextDelay = Math.floor(Math.random() * 140) + 90;
+                                                currentSpeed = (baseSpeed * (0.08 + Math.random() * 0.15));
+                                            } else {
+                                                increment = Math.floor(Math.random() * 5) + 2;
+                                                nextDelay = Math.floor(Math.random() * 20) + 15;
+                                                const jitter = (Math.random() - 0.5) * (baseSpeed * 0.25);
+                                                currentSpeed = Math.max(10.0, baseSpeed + jitter);
+                                            }
+
+                                            progress = Math.min(progress + increment, 100);
+                                            barFill.style.width = progress + '%';
+                                            percentText.textContent = progress + '%';
+
+                                            if (remainText) {
+                                                const remainMB = Math.max(0, totalMB * (1 - progress / 100)).toFixed(1);
+                                                remainText.textContent = `残り ${remainMB} MB`;
+                                            }
+                                            if (speedText && progress < 100) {
+                                                speedText.textContent = `${currentSpeed.toFixed(1)} Mbps`;
+                                            }
+
+                                            if (progress < 100) {
+                                                setTimeout(stepDownload, nextDelay);
+                                            } else {
+                                                loader.classList.add('is-done');
+                                                if (titleText) titleText.textContent = 'ダウンロード完了';
+                                                if (remainText) remainText.textContent = '残り 0.0 MB';
+                                                if (speedText) speedText.textContent = '完了';
+
+                                                setTimeout(() => {
+                                                    isRunning = false;
+                                                    if (onComplete) onComplete();
+                                                }, 380);
+                                            }
+                                        }
+                                        requestAnimationFrame(stepDownload);
+                                    }
+
+                                    runDownload('アクセス情報を読み込み中...', 64.5, () => {
+                                        loader.classList.add('is-complete');
+                                    });
+
+                                    window.addEventListener('pageshow', (e) => {
+                                        if (e.persisted) {
+                                            loader.classList.remove('is-done');
+                                            loader.classList.add('is-complete');
+                                        }
+                                    });
+
+                                   
+                                })();
+                            </script>

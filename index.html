@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>奈良県立高等技術専門校 ITシステム科</title>
+    <link rel="stylesheet" href="style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+    <div id="downloadLoader" class="download-loader">
+        <div class="dl-simple-box">
+            <!-- 上段：ステータスとパーセント -->
+            <div class="dl-top-row">
+                <span class="dl-status-text" id="dlTitle">ファイルをダウンロード中...</span>
+                <span class="dl-percent-text" id="dlPercent">0%</span>
+            </div>
+
+
+            <!-- 真ん中：シンプルな1本の横棒線 -->
+            <div class="dl-line-track">
+                <div class="dl-line-fill" id="dlBarFill"></div>
+            </div>
+
+            <!-- 下段：左に回線速度、右に残りのMB数 -->
+            <div class="dl-bottom-row">
+                <span class="dl-speed-text" id="dlSpeed">-- Mbps</span>
+                <span class="dl-remain-text" id="dlRemain">残り 128.0 MB</span>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+    <!-- トップページ全体の背景にゆっくり流れる流体煙 -->
+    <canvas id="bgSmokeCanvas"></canvas>
+
+    <div class="star-dimmer" id="starDimmer">
+        <div class="shooting-stars">
+            <span class="meteor m1"></span>
+            <span class="meteor m2"></span>
+            <span class="meteor m3"></span>
+        </div>
+    </div> <!-- ★この閉じタグを1つ追加！ -->
+
+
+    <!-- ヘッダー -->
+    <header>
+        <div class="logo">奈良県立高等技術専門校 ITシステム科</div>
+        <ul class="nav-links">
+            <li class="nav-item">受講を希望する方へ</li>
+            <li class="nav-item">在校生の皆様へ</li>
+            <li class="nav-item"><a href="access.html">学校へのアクセス</a></li>
+            <li class="nav-item"><a href="schedule.html">年間スケジュール</a></li>
+        </ul>
+    </header>
+
+    <!-- メインコンテンツ -->
+    <main>
+        <section class="hero">
+            <h1 class="hero-title">ITシステム科<br>WEB制作班の自己紹介</h1>
+
+        </section>
+
+        <!-- ★先に「個人作品（7人分のポートフォリオ）」を配置 -->
+        <!-- ★オリオン座の7つの星ポートフォリオ -->
+        <!-- ★オリオン座の7つの星ポートフォリオ（縦長・閃光・流れ星付き） -->
+        <section class="portfolio-section">
+            <h2>★オリオン座7つの星ポートフォリオ</h2>
+            <p class="section-subtitle">オリオン座の7つの星にカーソルを合わせて作品詳細を表示</p>
+
+            <!-- ホバー時に背景を暗くするスポットライト幕 ＋ 流れ星 -->
+
+
+            <div class="orion-map" id="orionMap">
+                <!-- 縦長にしたオリオン座の星座線（SVG: 700x540） -->
+                <svg class="orion-lines" viewBox="0 0 700 540" preserveAspectRatio="none">
+                    <!-- 胴体（縦長の四辺形） -->
+                    <line x1="230" y1="65" x2="470" y2="85" /> <!-- ベテルギウス - ベラトリックス -->
+                    <line x1="230" y1="65" x2="310" y2="275" /> <!-- ベテルギウス - アルニタク -->
+                    <line x1="470" y1="85" x2="390" y2="255" /> <!-- ベラトリックス - ミンタカ -->
+                    <line x1="310" y1="275" x2="245" y2="480" /> <!-- アルニタク - サイフ -->
+                    <line x1="390" y1="255" x2="495" y2="465" /> <!-- ミンタカ - リゲル -->
+                    <line x1="245" y1="480" x2="495" y2="465" /> <!-- サイフ - リゲル -->
+                    <!-- 中央の三つ星 -->
+                    <line x1="310" y1="275" x2="350" y2="265" />
+                    <line x1="350" y1="265" x2="390" y2="255" />
+                </svg>
+
+                <!-- 1. ベテルギウス（左上：オレンジ白の一等星） -->
+                <a href="member1.html" class="star-node star-betelgeuse" style="top: 12%; left: 32.8%;">
+                    <span class="star-core"></span>
+                    <span class="star-label">メンバー 01</span>
+                    <div class="star-detail-card">
+                        <span class="detail-star-name">α Betelgeuse / メンバー 01</span>
+                        <span class="detail-skill">HTML / CSS / Design</span>
+                        <p class="detail-bio">クリックしたくなるような作品の前置き紹介をここに書く。</p>
+                        <span class="detail-cta">ポートフォリオを開く ↗</span>
+                    </div>
+                </a>
+
+                <!-- 2. ベラトリックス（右上） -->
+                <a href="member2.html" class="star-node" style="top: 15.7%; left: 67.1%;">
+                    <span class="star-core"></span>
+                    <span class="star-label">メンバー 02</span>
+                    <div class="star-detail-card">
+                        <span class="detail-star-name">γ Bellatrix / メンバー 02</span>
+                        <span class="detail-skill">JavaScript / Animation</span>
+                        <p class="detail-bio">クリックしたくなるような作品の前置き紹介をここに書く。</p>
+                        <span class="detail-cta">ポートフォリオを開く ↗</span>
+                    </div>
+                </a>
+
+                <!-- 3. アルニタク（三つ星・左） -->
+                <a href="member3.html" class="star-node" style="top: 50.9%; left: 44.3%;">
+                    <span class="star-core"></span>
+                    <span class="star-label">メンバー 03</span>
+                    <div class="star-detail-card">
+                        <span class="detail-star-name">ζ Alnitak / メンバー 03</span>
+                        <span class="detail-skill">UI / UX Design</span>
+                        <p class="detail-bio">クリックしたくなるような作品の前置き紹介をここに書く。</p>
+                        <span class="detail-cta">ポートフォリオを開く ↗</span>
+                    </div>
+                </a>
+
+                <!-- 4. アルニラム（三つ星・中央） -->
+                <a href="member4.html" class="star-node" style="top: 49.1%; left: 50%;">
+                    <span class="star-core"></span>
+                    <span class="star-label">メンバー 04</span>
+                    <div class="star-detail-card">
+                        <span class="detail-star-name">ε Alnilam / メンバー 04</span>
+                        <span class="detail-skill">Frontend / Coding</span>
+                        <p class="detail-bio">クリックしたくなるような作品の前置き紹介をここに書く。</p>
+                        <span class="detail-cta">ポートフォリオを開く ↗</span>
+                    </div>
+                </a>
+
+                <!-- 5. ミンタカ（三つ星・右） -->
+                <a href="member5.html" class="star-node" style="top: 47.2%; left: 55.7%;">
+                    <span class="star-core"></span>
+                    <span class="star-label">メンバー 05</span>
+                    <div class="star-detail-card">
+                        <span class="detail-star-name">δ Mintaka / メンバー 05</span>
+                        <span class="detail-skill">Web Design / Illustration</span>
+                        <p class="detail-bio">クリックしたくなるような作品の前置き紹介をここに書く。</p>
+                        <span class="detail-cta">ポートフォリオを開く ↗</span>
+                    </div>
+                </a>
+
+                <!-- 6. サイフ（左下） -->
+                <a href="member6.html" class="star-node" style="top: 88.9%; left: 35%;">
+                    <span class="star-core"></span>
+                    <span class="star-label">メンバー 06</span>
+                    <div class="star-detail-card">
+                        <span class="detail-star-name">κ Saiph / メンバー 06</span>
+                        <span class="detail-skill">Animation / WebGL</span>
+                        <p class="detail-bio">クリックしたくなるような作品の前置き紹介をここに書く。</p>
+                        <span class="detail-cta">ポートフォリオを開く ↗</span>
+                    </div>
+                </a>
+
+                <!-- 7. リゲル（右下：強く輝く青白い一等星） -->
+                <a href="member7.html" class="star-node star-rigel" style="top: 86.1%; left: 70.7%;">
+                    <span class="star-core"></span>
+                    <span class="star-label">メンバー 07</span>
+                    <div class="star-detail-card">
+                        <span class="detail-star-name">β Rigel / メンバー 07</span>
+                        <span class="detail-skill">Web Direction / Design</span>
+                        <p class="detail-bio">クリックしたくなるような作品の前置き紹介をここに書く。</p>
+                        <span class="detail-cta">ポートフォリオを開く ↗</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+
+        <!-- ★その下に「ITシステム科」の紹介を配置 -->
+        <section class="profile-area" id="profileArea">
+            <h2>ITシステム科</h2>
+            <p class="profile-description">
+                私たちは奈良県立高等技術専門校 ITシステム科のWEB制作班です。<br>
+                日々HTML/CSSやJavaScriptを学びながら、モダンなWebサイト制作に取り組んでいます！
+            </p>
+        </section>
+        <main>
+            <!-- ★1画面目（ファーストビュー）：ここだけで画面の100%の高さを使う -->
+            <div class="first-view">
+                <section class="hero">
+                    <h1 class="hero-title">ITシステム科</h1>
+                </section>
+
+                <section class="portfolio-section">
+                    <!-- （ここにオリオン座のコードがそのまま入ります） -->
+                </section>
+            </div>
+
+            <!-- ★2画面目（スクロール後に現れる別テーマセクション） -->
+            <section class="profile-area" id="profileArea">
+                <div class="profile-inner"></div>
+                <h2>ITシステム科について</h2>
+
+                <p class="profile-description">
+                    私たちは奈良県立高等技術専門校 ITシステム科のWEB制作班です。<br>
+                    日々HTML/CSSやJavaScriptを学びながら、モダンなWebサイト制作に取り組んでいます！
+                </p>
+
+                <!-- 右からふわっと出現する集合写真 -->
+                <div class="profile-banner">
+                    <img src="images/r07it03.jpg" alt="WEB制作班の集合写真">
+                </div>
+
+            </section>
+        </main>
+
+
+    </main>
+
+
+    <!-- JavaScript（メニュー開閉 ＋ トップページ背景の流体煙） -->
+    <!-- JavaScript（メニュー開閉 ＋ トップページ背景の流体煙） -->
+    <!-- JavaScript（メニュー開閉 ＋ トップページ背景の流体煙） -->
+    <script>
+        const trigger = document.getElementById('categoryTrigger');
+        const sideMenu = document.getElementById('sideMenu');
+        if (trigger && sideMenu) {
+            trigger.addEventListener('click', (e) => { e.stopPropagation(); sideMenu.classList.toggle('open'); });
+            sideMenu.addEventListener('click', (e) => { e.stopPropagation(); });
+            document.addEventListener('click', () => { sideMenu.classList.remove('open'); });
+        }
+
+        (function () {
+            const canvas = document.getElementById('bgSmokeCanvas');
+            if (!canvas) return;
+            const gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: false });
+            if (!gl) return;
+
+            let width, height, simTime = Math.random() * 100;
+            let mouseX = -9999, mouseY = -9999;
+
+            const MAX_TRAIL = 22;
+            let trail = [];
+
+            function updatePointer(e) {
+                mouseX = e.clientX;
+                mouseY = window.innerHeight - e.clientY;
+            }
+            window.addEventListener('pointermove', updatePointer, { passive: true });
+            if ('onpointerrawupdate' in window) window.addEventListener('pointerrawupdate', updatePointer, { passive: true });
+            window.addEventListener('mouseout', (e) => { if (!e.relatedTarget) { mouseX = -9999; mouseY = -9999; } });
+
+            function resize() {
+                const dpr = 0.7;
+                width = canvas.width = window.innerWidth * dpr;
+                height = canvas.height = window.innerHeight * dpr;
+                gl.viewport(0, 0, width, height);
+            }
+            resize();
+            window.addEventListener('resize', resize);
+
+            const vsSource = `attribute vec2 a_position; void main() { gl_Position = vec4(a_position, 0.0, 1.0); }`;
+
+            const fsSource = `
+                                                            precision mediump float;
+                                                            uniform vec2 u_resolution;
+                                                            uniform float u_time;
+                                                            uniform vec3 u_trail[${MAX_TRAIL}];
+                                            
+                                                            float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123); }
+                                                            float noise(vec2 p) {
+                                                                vec2 i = floor(p), f = fract(p), u = f * f * (3.0 - 2.0 * f);
+                                                                return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x), u.y);
+                                                            }
+                                                            float fbm(vec2 p) {
+                                                                float v = 0.0, a = 0.5;
+                                                                mat2 rot = mat2(cos(0.55), sin(0.55), -sin(0.55), cos(0.55));
+                                                                for (int i = 0; i < 5; i++) { v += a * noise(p); p = rot * p * 2.08 + vec2(13.7, 7.3); a *= 0.5; }
+                                                                return v;
+                                                            }
+                                            
+                                                            void main() {
+                                                                vec2 uv = gl_FragCoord.xy / u_resolution.xy;
+                                                                float aspect = u_resolution.x / u_resolution.y;
+                                                                vec2 p = vec2(uv.x * aspect, uv.y);
+                                                                float t = u_time * 0.22;
+                                            
+                                                                float totalDepth = 0.0;
+                                                                vec2 totalSlope = vec2(0.0);
+                                                                float bowlRadius = 0.17;
+                                            
+                                                                for (int i = 0; i < ${MAX_TRAIL}; i++) {
+                                                                    float strength = u_trail[i].z;
+                                                                    if (strength > 0.001) {
+                                                                        vec2 tp = vec2(u_trail[i].x * aspect, u_trail[i].y);
+                                                                        vec2 diff = p - tp;
+                                                                        float dist = length(diff);
+                                            
+                                                                        // 時間が経つにつれて凹みが少しずつ周囲に広がりながら平らに戻る（自然な消え方）
+                                                                        float currentRadius = bowlRadius * (1.0 + (1.0 - strength) * 0.35);
+                                            
+                                                                        if (dist < currentRadius) {
+                                                                            float normDist = dist / currentRadius;
+                                                                            // 2乗の滑らかなガウス・コサインカーブで境界の段差をなくす
+                                                                            float curve = pow(cos(normDist * 1.5707963), 1.5) * strength;
+                                                                            totalDepth = max(totalDepth, curve);
+                                            
+                                                                            vec2 dir = normalize(diff + vec2(0.0001));
+                                                                            float slope = sin(normDist * 3.1415926) * pow(strength, 1.2);
+                                                                            totalSlope += dir * slope * 0.38;
+                                                                        }
+                                                                    }
+                                                                }
+                                            
+                                                                // 1. 背景の流体煙そのものを凹ませてゆがませる（ツヤ・水感なし）
+                                                                vec2 distortedP = p + totalSlope * 0.20;
+                                                                vec2 flow = vec2(distortedP.x * 1.4 - uv.y * 0.45 - t * 0.18, distortedP.y * 1.9 - t);
+                                            
+                                                                vec2 q = vec2(fbm(flow), fbm(flow + vec2(5.2, 1.3)));
+                                                                vec2 r = vec2(fbm(flow + 3.8 * q + vec2(1.7, 9.2) + 0.28 * t), fbm(flow + 3.8 * q + vec2(8.3, 2.8) - 0.18 * t));
+                                                                float smoke = fbm(flow + 4.0 * r);
+                                            
+                                                                // 2. 水っぽさ（ベタッとした均一化・光の反射）をなくし、煙の模様を保ったまま奥行き（凹み）だけ表現
+                                                                float depthShade = mix(1.0, 0.78, pow(clamp(totalDepth, 0.0, 1.0), 1.6));
+                                            
+                                                                float density = smoke * depthShade * 1.95;
+                                                                density = smoothstep(0.22, 0.82, density);
+                                            
+                                                                vec3 cyanGlow = vec3(0.45, 0.85, 1.0);
+                                                                vec3 brightWhite = vec3(1.0, 1.0, 1.0);
+                                                                vec3 color = mix(cyanGlow, brightWhite, clamp(density * 1.35, 0.0, 1.0));
+                                            
+                                                                gl_FragColor = vec4(color, density * 0.88);
+                                                            }
+                                                        `;
+
+            const program = gl.createProgram();
+            [vsSource, fsSource].forEach((src, idx) => {
+                const sh = gl.createShader(idx === 0 ? gl.VERTEX_SHADER : gl.FRAGMENT_SHADER);
+                gl.shaderSource(sh, src); gl.compileShader(sh); gl.attachShader(program, sh);
+            });
+            gl.linkProgram(program);
+            gl.useProgram(program);
+
+            const buffer = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+            gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]), gl.STATIC_DRAW);
+
+            const posLoc = gl.getAttribLocation(program, 'a_position');
+            gl.enableVertexAttribArray(posLoc);
+            gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+
+            const resLoc = gl.getUniformLocation(program, 'u_resolution');
+            const timeLoc = gl.getUniformLocation(program, 'u_time');
+            const trailLoc = gl.getUniformLocation(program, 'u_trail');
+
+            gl.enable(gl.BLEND);
+            gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+
+            let lastTime = performance.now();
+            const trailData = new Float32Array(MAX_TRAIL * 3);
+
+            function animate(now) {
+                if (!document.hidden) {
+                    const dt = Math.min((now - lastTime) / 1000, 0.1);
+                    simTime += dt;
+
+                    if (mouseX > -1000 && mouseY > -1000) {
+                        trail.unshift({
+                            x: mouseX / window.innerWidth,
+                            y: mouseY / window.innerHeight,
+                            strength: 1.0
+                        });
+                        if (trail.length > MAX_TRAIL) trail.pop();
+                    }
+
+                    // 軌道の残像が自然に消えていく減衰スピード（0.915 でスッと自然に馴染む）
+                    for (let i = trail.length - 1; i >= 0; i--) {
+                        trail[i].strength *= 0.915;
+                        if (trail[i].strength < 0.01) trail.splice(i, 1);
+                    }
+
+                    trailData.fill(0);
+                    for (let i = 0; i < trail.length; i++) {
+                        trailData[i * 3] = trail[i].x;
+                        trailData[i * 3 + 1] = trail[i].y;
+                        trailData[i * 3 + 2] = trail[i].strength;
+                    }
+
+                    gl.clearColor(0, 0, 0, 0);
+                    gl.clear(gl.COLOR_BUFFER_BIT);
+                    gl.uniform2f(resLoc, width, height);
+                    gl.uniform1f(timeLoc, simTime);
+                    gl.uniform3fv(trailLoc, trailData);
+                    gl.drawArrays(gl.TRIANGLES, 0, 6);
+                }
+                lastTime = now;
+                requestAnimationFrame(animate);
+            }
+            requestAnimationFrame(animate);
+        })();
+        document.addEventListener('DOMContentLoaded', () => {
+            const banner = document.querySelector('.profile-banner');
+            if (!banner) return;
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.15 // 画像が15%画面に見えたらアニメーション開始
+            });
+
+            observer.observe(banner);
+        });
+        // ⑧ 「ITシステム科」下の画像を透明から右からスライド出現させる
+        const profileBanner = document.querySelector('.profile-banner');
+        if (profileBanner) {
+            const bannerObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target); // 1回表示されたら監視を終了
+                    }
+                });
+            }, {
+                threshold: 0.3 // 画像が15%ほど画面に入ったら発動
+            });
+
+            bannerObserver.observe(profileBanner);
+        }
+        // ⑨⑩ モノトーン（白黒）横棒線 ＋ 残りMB数 ＋ 回線速度ローディング制御
+        // ⑨⑩ たまにゆっくりになるリアル通信ムラ付き ダウンロード制御
+        (function () {
+            const loader = document.getElementById('downloadLoader');
+            const barFill = document.getElementById('dlBarFill');
+            const percentText = document.getElementById('dlPercent');
+            const titleText = document.getElementById('dlTitle');
+            const remainText = document.getElementById('dlRemain');
+            const speedText = document.getElementById('dlSpeed');
+            if (!loader || !barFill || !percentText) return;
+
+            function getBaseSpeedMbps() {
+                const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+                if (conn && typeof conn.downlink === 'number' && conn.downlink > 0) {
+                    return conn.downlink >= 10 ? 85.0 : conn.downlink * 8.0;
+                }
+                return 64.0;
+            }
+
+            let isRunning = false;
+
+            function runDownload(label, totalMB, onComplete) {
+                if (isRunning) return;
+                isRunning = true;
+
+                let progress = 0;
+                const baseSpeed = getBaseSpeedMbps();
+
+                loader.classList.remove('is-complete', 'is-done');
+                barFill.style.width = '0%';
+                percentText.textContent = '0%';
+                if (titleText) titleText.textContent = label || 'ファイルをダウンロード中...';
+                if (remainText) remainText.textContent = `残り ${totalMB.toFixed(1)} MB`;
+                if (speedText) speedText.textContent = `${baseSpeed.toFixed(1)} Mbps`;
+
+                function stepDownload() {
+                    // ランダムに「通信が重くなる瞬間（低速モード）」を発生させる（約20%の確率、または90%付近）
+                    const isSlowing = (Math.random() < 0.22) || (progress >= 88 && progress <= 96);
+
+                    let increment = 1;
+                    let nextDelay = 25;
+                    let currentSpeed = baseSpeed;
+
+                    if (isSlowing) {
+                        // ★ゆっくりになる区間：0%〜1%しか進まず、待ち時間も長くなり、速度(Mbps)も落ちる
+                        increment = Math.random() < 0.4 ? 0 : 1; // 40%の確率で一瞬ピタッと止まる
+                        nextDelay = Math.floor(Math.random() * 140) + 90; // 90〜230ms とゆっくりになる
+                        currentSpeed = (baseSpeed * (0.08 + Math.random() * 0.15)); // 速度も 5〜15 Mbps くらいに低下
+                    } else {
+                        // ★通常〜高速区間：一気にサクサク進む
+                        increment = Math.floor(Math.random() * 5) + 2; // 2〜6%ずつ進む
+                        nextDelay = Math.floor(Math.random() * 20) + 15; // 15〜35ms でテンポよく進む
+                        const jitter = (Math.random() - 0.5) * (baseSpeed * 0.25);
+                        currentSpeed = Math.max(10.0, baseSpeed + jitter);
+                    }
+
+                    progress = Math.min(progress + increment, 100);
+                    barFill.style.width = progress + '%';
+                    percentText.textContent = progress + '%';
+
+                    if (remainText) {
+                        const remainMB = Math.max(0, totalMB * (1 - progress / 100)).toFixed(1);
+                        remainText.textContent = `残り ${remainMB} MB`;
+                    }
+
+                    if (speedText && progress < 100) {
+                        speedText.textContent = `${currentSpeed.toFixed(1)} Mbps`;
+                    }
+
+                    if (progress < 100) {
+                        setTimeout(stepDownload, nextDelay);
+                    } else {
+                        loader.classList.add('is-done');
+                        if (titleText) titleText.textContent = 'ダウンロード完了';
+                        if (remainText) remainText.textContent = '残り 0.0 MB';
+                        if (speedText) speedText.textContent = '完了';
+
+                        setTimeout(() => {
+                            isRunning = false;
+                            if (onComplete) onComplete();
+                        }, 380);
+                    }
+                }
+
+                requestAnimationFrame(stepDownload);
+            }
+
+            // 1. トップページを開いた（リロードした）とき
+            runDownload('ファイルをダウンロード中...', 128.0, () => {
+                loader.classList.add('is-complete');
+            });
+
+            // ブラウザの「戻る」ボタン対応
+            window.addEventListener('pageshow', (e) => {
+                if (e.persisted) {
+                    loader.classList.remove('is-done');
+                    loader.classList.add('is-complete');
+                }
+            });
+
+            // 2. 年間スケジュールや各メンバーページへ飛ぶとき
+            // 2. 年間スケジュールや各メンバーページへ飛ぶとき
+            document.querySelectorAll('a[href]').forEach(link => {
+                const href = link.getAttribute('href');
+                if (!href || href.startsWith('#') || href.startsWith('http') || link.target === '_blank') return;
+
+                // ★追加：access.html へ行くときはindex側のダウンロード演出をしない
+                if (href.includes('access')) return;
+
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const targetSize = href.includes('schedule') ? 64.5 : 92.0;
+                    runDownload('ファイルをダウンロード中...', targetSize, () => {
+                        window.location.href = href;
+                    });
+                });
+            });
+
+        })();
+    </script>
+
+
+
+
+
+
+
+
+
+
+
+
+</body>
+
+</html>
